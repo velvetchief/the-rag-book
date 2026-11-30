@@ -39,6 +39,9 @@ from ragas.llms import LangchainLLMWrapper
 from ragas.embeddings import LangchainEmbeddingsWrapper
 from langchain_anthropic import ChatAnthropic
 from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 # =============================================================================
@@ -71,15 +74,13 @@ def run_setup_check():
     all_ok &= check_import("datasets")
     all_ok &= check_import("langchain_anthropic")
     all_ok &= check_import("langchain_openai")
-    # Optional
-    check_import("rank_bm25", "rank-bm25")
 
     print()
     if all_ok:
         print("All required dependencies installed. Ready for Lab 02.")
     else:
         print("Install missing dependencies before proceeding.")
-        print("Quick install: pip install anthropic openai cohere networkx numpy ragas datasets langchain-anthropic langchain-openai rank-bm25")
+        print("Quick install: pip install -r requirements.txt")
 
     # Check API keys
     print()
@@ -94,7 +95,7 @@ def run_setup_check():
 # CONFIGURATION
 # =============================================================================
 
-CLAUDE_MODEL = "claude-sonnet-4-6-20250514"
+CLAUDE_MODEL = "claude-sonnet-4-6"
 EMBEDDING_MODEL = "text-embedding-3-small"
 TOP_K = 5
 
@@ -106,7 +107,7 @@ TOP_K = 5
 ACME_CHUNKS = [
     {
         "id": "chunk_01",
-        "text": "ACME CORPORATION Q3 STRATEGY MEMO. Author: Sarah Chen, CEO. "
+        "text": "ACME CORPORATION Q3 STRATEGY MEMO. Author: Sarah Chen, VP of Strategy. "
                 "Acme Corporation enters Q3 with strong momentum from Product Alpha "
                 "but faces headwinds across the portfolio. Our Q3 revenue target is $18.6M.",
         "page": 1,
@@ -130,7 +131,7 @@ ACME_CHUNKS = [
     {
         "id": "chunk_04",
         "text": "Product Beta generated $3.8M in Q2. Monthly churn increased to 4.2%, "
-                "up from 3.1% in Q1. Customer feedback consistently cites onboarding "
+                "up from 2.8% in Q1. Customer feedback consistently cites onboarding "
                 "complexity as the primary pain point.",
         "page": 3,
         "section": "Product Beta"
@@ -205,7 +206,7 @@ EVAL_QUERIES = [
     },
     {
         "question": "What is causing Product Beta's churn and what solution has been proposed?",
-        "ground_truth": "Beta's churn increased to 4.2% from 3.1% due to onboarding complexity. "
+        "ground_truth": "Beta's churn increased to 4.2% from 2.8% due to onboarding complexity. "
                        "Lisa Park proposed an onboarding overhaul targeting 50% reduction in "
                        "time-to-value, with 6 weeks engineering estimate.",
         "category": "multi_hop",
@@ -231,7 +232,7 @@ EVAL_QUERIES = [
     },
     {
         "question": "Who are the key people mentioned in the memo and what are their roles?",
-        "ground_truth": "Sarah Chen (CEO), Marcus Rodriguez (VP Product, competitive response), "
+        "ground_truth": "Sarah Chen (VP of Strategy), Marcus Rodriguez (VP Product, competitive response), "
                        "Lisa Park (Head of Customer Success, onboarding overhaul), "
                        "Tom Walsh (VP Engineering, Gamma launch).",
         "category": "aggregation",
@@ -804,7 +805,7 @@ def evaluate_pipeline(results: list[dict]) -> dict:
     dataset = results_to_ragas_dataset(results)
 
     evaluator_llm = LangchainLLMWrapper(
-        ChatAnthropic(model="claude-sonnet-4-6-20250514")
+        ChatAnthropic(model=CLAUDE_MODEL)
     )
     evaluator_embeddings = LangchainEmbeddingsWrapper(
         OpenAIEmbeddings(model="text-embedding-3-small")

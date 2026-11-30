@@ -1,0 +1,31 @@
+name: Lab code import check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  imports:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [lab_01, lab_02, lab_03, capstone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.lab }}/requirements.txt
+      - name: Install the lab requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r ${{ matrix.lab }}/requirements.txt pytest
+      - name: Import the lab script with no API keys
+        env:
+          LAB: ${{ matrix.lab }}
+        run: pytest tests -q

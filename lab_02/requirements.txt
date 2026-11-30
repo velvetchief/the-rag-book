@@ -1,10 +1,12 @@
-anthropic
-openai
-cohere
-networkx
-numpy
-ragas
-datasets
-langchain-anthropic
-langchain-openai
-rank-bm25
+# Lab 02: Advanced RAG pipeline
+# Tested on Python 3.12. Each pin stays inside the major version the code was written for.
+anthropic>=0.40.0,<1.0
+openai>=1.50.0,<2.0
+cohere>=5.0.0,<6.0
+networkx>=3.0,<4.0
+numpy>=1.26.0,<3.0
+ragas>=0.2.0,<0.3
+datasets>=3.0.0,<4.0
+langchain-anthropic>=0.3.0,<0.4
+langchain-openai>=0.2.0,<0.4
+python-dotenv>=1.0.0,<2.0

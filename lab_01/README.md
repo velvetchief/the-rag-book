@@ -47,7 +47,7 @@ python main.py --interactive
 **Query phase** (`--query`, `--test`, `--interactive`):
 1. Embeds the user's question with the same OpenAI model
 2. Searches Pinecone for the top-5 most similar chunks (cosine similarity)
-3. Passes the retrieved chunks as context to Claude (`claude-sonnet-4-6-20250514`)
+3. Passes the retrieved chunks as context to Claude (`claude-sonnet-4-6`)
 4. Returns Claude's grounded answer, citing only information from the retrieved chunks
 
 ---

@@ -25,23 +25,41 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+class _Lazy:
+    """Build a client the first time the code uses it.
+
+    The module can then be imported without API keys, a network
+    connection or the spaCy model. Nothing connects until a node runs.
+    """
+
+    def __init__(self, factory):
+        self._factory = factory
+        self._obj = None
+
+    def __getattr__(self, name):
+        if self._obj is None:
+            self._obj = self._factory()
+        return getattr(self._obj, name)
+
+
 # --- Clients ---
-claude_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
-index = pc.Index(os.getenv("PINECONE_INDEX_NAME"))
-langfuse = Langfuse(
+claude_client = _Lazy(lambda: anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")))
+openai_client = _Lazy(lambda: OpenAI(api_key=os.getenv("OPENAI_API_KEY")))
+pc = _Lazy(lambda: Pinecone(api_key=os.getenv("PINECONE_API_KEY")))
+index = _Lazy(lambda: pc.Index(os.getenv("PINECONE_INDEX_NAME", "acme-corp-docs")))
+langfuse = _Lazy(lambda: Langfuse(
     public_key=os.getenv("LANGFUSE_PUBLIC_KEY"),
     secret_key=os.getenv("LANGFUSE_SECRET_KEY"),
     host=os.getenv("LANGFUSE_HOST"),
-)
+))
 
 # --- Security engines ---
-pii_analyzer = AnalyzerEngine()
-pii_anonymizer = AnonymizerEngine()
+pii_analyzer = _Lazy(AnalyzerEngine)
+pii_anonymizer = _Lazy(AnonymizerEngine)
 
 # --- Constants ---
-CLAUDE_MODEL = "claude-sonnet-4-6-20250514"
+CLAUDE_MODEL = "claude-sonnet-4-6"
 EMBEDDING_MODEL = "text-embedding-3-small"
 MAX_COST_PER_QUERY = float(os.getenv("MAX_COST_PER_QUERY", "0.50"))
 

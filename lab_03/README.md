@@ -87,7 +87,7 @@ OUTPUT GUARD      -- Presidio PII redaction, $0.50 cost cap check
 | Component | Technology |
 |---|---|
 | Orchestration | LangGraph |
-| LLM | Claude claude-sonnet-4-6-20250514 |
+| LLM | Claude claude-sonnet-4-6 |
 | Embeddings | OpenAI text-embedding-3-small |
 | Vector Store | Pinecone |
 | Observability | Langfuse |

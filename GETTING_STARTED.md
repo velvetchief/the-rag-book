@@ -62,7 +62,7 @@ Optional (for Lab 03+ observability): Langfuse keys. See `.env.example`.
 
 ## Model Versions
 
-All code uses `claude-sonnet-4-6-20250514` as the model string. This is the latest Claude Sonnet snapshot at the time of writing. **Replace with the current model version when running code.** See [Appendix B](https://theragbook.com) in the book for version pinning best practices.
+All code uses `claude-sonnet-4-6` as the model string. Each lab names it in one constant, `CLAUDE_MODEL`, at the top of `main.py`. To run a lab on a newer model, change that one line. See [Appendix B](https://theragbook.com) in the book for the migration checklist.
 
 ## Vendor Alternatives
 

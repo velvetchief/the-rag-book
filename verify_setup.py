@@ -100,7 +100,7 @@ if __name__ == "__main__":
 
     print("\n" + "=" * 60)
     if py_ok and pkg_ok and key_ok:
-        print("ALL CHECKS PASSED — You are ready for Day 1!")
+        print("ALL CHECKS PASSED. You are ready for Module 1.")
     else:
-        print("SOME CHECKS FAILED — Fix the issues above before starting.")
+        print("SOME CHECKS FAILED. Fix the issues above before starting.")
     print("=" * 60)

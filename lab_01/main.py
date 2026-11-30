@@ -51,7 +51,7 @@ load_dotenv()
 
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSIONS = 1536
-CLAUDE_MODEL = "claude-sonnet-4-6-20250514"
+CLAUDE_MODEL = "claude-sonnet-4-6"
 PINECONE_INDEX_NAME = "rag-lab-01"
 CHUNK_SIZE = 500
 CHUNK_OVERLAP = 75
@@ -64,25 +64,25 @@ TOP_K = 5
 
 ACME_MEMO_TEXT = """
 ACME CORPORATION
-Q3 2024 STRATEGY MEMO
+Q3 2025 STRATEGY MEMO
 Prepared by: Sarah Chen, VP of Strategy
-Date: July 1, 2024
+Date: July 15, 2025
 Classification: Confidential
 
 EXECUTIVE SUMMARY
 
-Acme Corporation enters Q3 2024 with strong momentum across our product portfolio.
+Acme Corporation enters Q3 2025 with strong momentum across our product portfolio.
 Product Alpha achieved Q2 revenue of $12.4M, representing 34% year-over-year growth
 and bringing our annual recurring revenue (ARR) to $48.2M. Enterprise adoption
 continues to accelerate, with 23 new logos added in Q2 alone.
 
 Product Beta stabilized at $3.8M Q2 revenue after the pricing restructure in Q1.
-While churn remains elevated at 4.2% (target: <3%), the new onboarding flow has
+While churn remains elevated at 4.2% (target: 2.5%), the new onboarding flow has
 reduced time-to-value by 40%. We expect churn improvements to materialize in Q3
 as the Q2 cohort matures through the revised onboarding experience.
 
-Product Gamma remains in private beta with 47 design partners actively testing
-the platform. Launch is scheduled for September 15, 2024. Early feedback indicates
+Product Gamma remains in private beta with 12 design partners actively testing
+the platform. Launch is scheduled for September 15, 2025. Early feedback indicates
 strong product-market fit in the mid-market segment, with a projected average
 selling price (ASP) of $45K.
 
@@ -106,8 +106,8 @@ our board-approved annual plan of $68M in total revenue.
 
 RISK REGISTER
 
-1. Competitive threat from Nexus Corp's new enterprise offering (Impact: High,
-   Probability: Medium). Nexus has announced a competing product at 30% lower
+1. Competitive threat from Dataview Inc.'s new enterprise offering (Impact: High,
+   Probability: Medium). Dataview has announced a competing product at 40% lower
    price point targeting our enterprise segment. Mitigation: Accelerate Alpha's
    API platform release to differentiate on integration capabilities.
 
@@ -575,7 +575,7 @@ TEST_QUERIES = [
     },
     {
         "query": "What competitive threats does the company face?",
-        "expected_contains": "Nexus Corp",
+        "expected_contains": "Dataview Inc.",
         "category": "analytical",
     },
     {
@@ -585,7 +585,7 @@ TEST_QUERIES = [
     },
     {
         "query": "How many design partners does Gamma have?",
-        "expected_contains": "47",
+        "expected_contains": "12 design",
         "category": "factual_specific",
     },
     {

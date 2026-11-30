@@ -104,7 +104,7 @@ scores are logged per agent and per section.
    The index must use 1536-dimensional vectors (OpenAI `text-embedding-3-small`).
 
 2. **API keys** — set in `.env`:
-   - `ANTHROPIC_API_KEY` — Claude Sonnet (claude-sonnet-4-6-20250514)
+   - `ANTHROPIC_API_KEY` — Claude Sonnet (claude-sonnet-4-6)
    - `OPENAI_API_KEY` — embeddings (text-embedding-3-small)
    - `PINECONE_API_KEY` + `PINECONE_INDEX_NAME`
    - `LANGFUSE_PUBLIC_KEY` + `LANGFUSE_SECRET_KEY` + `LANGFUSE_HOST`
