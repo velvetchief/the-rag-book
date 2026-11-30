@@ -16,7 +16,7 @@ This repository contains the full book PDF plus all runnable code, lab starters,
 the-rag-book/
 ├── README.md          Overview of the book (what it covers and why)
 ├── GETTING_STARTED.md This guide — setup and quick start
-├── The_RAG_Book.pdf   The complete 646-page book (PDF)
+├── The_RAG_Book.pdf   The complete 644-page book (PDF)
 ├── lab_01/            Lab 01: Build Your First RAG Pipeline
 ├── lab_02/            Lab 02: Advanced RAG (multi-query, hybrid, reranking)
 ├── lab_03/            Lab 03: Multi-Agent Intelligence Pipeline

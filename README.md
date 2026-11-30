@@ -3,7 +3,7 @@
 **Retrieval, Agents & Multi-Agent Systems — From First Principles to Production Code**
 By Prithvi Datla · Kilobyte Collective
 
-The RAG Book is a 646-page field manual for building retrieval and agent systems that hold up in production. It's free. The whole book, all the code, three labs, and a multi-agent capstone are right here in this repo.
+The RAG Book is a 644-page field manual for building retrieval and agent systems that hold up in production. It's free. The whole book, all the code, three labs, and a multi-agent capstone are right here in this repo.
 
 This page is the short version — what's inside, who it's for, and why it's built the way it is. If you just want to start running things, jump to [GETTING_STARTED.md](GETTING_STARTED.md).
 
